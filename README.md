@@ -1,186 +1,238 @@
-# Superfile Windows Configuration - CLIDOCS Theme
+# My Superfile Windows Configuration
 
-Este projeto contém arquivos de configuração personalizados para o **Superfile** (terminal file manager) com um tema baseado nas cores do programa **CLIDOCS**. O tema segue o esquema de cores do GitHub Dark, proporcionando uma aparência consistente e moderna.
+![Platform](https://img.shields.io/badge/platform-Windows-blue)
+![License](https://img.shields.io/badge/license-MIT-green)
+![Superfile](https://img.shields.io/badge/Superfile-Theme-orange)
+![GitHub Dark](https://img.shields.io/badge/theme-GitHub%20Dark-darkgray)
 
-## 📋 Sobre o Superfile
+This project contains custom configuration files for **Superfile** (terminal file manager) with a theme based on the colors of the **CLIDOCS** program. The theme follows the GitHub Dark color scheme, providing a consistent and modern appearance.
 
-O Superfile é um gerenciador de arquivos terminal moderno e elegante com múltiplos painéis, suporte a temas, keybindings estilo Vim, visualizador de clipboard e lista de processos. Disponível para Linux, macOS e Windows.
+## 📋 About Superfile
 
-## 🎨 Tema CLIDOCS
+Superfile is a modern and elegant terminal file manager with multiple panels, theme support, Vim-style keybindings, clipboard viewer, and process list. Available for Linux, macOS, and Windows.
 
-Este tema foi criado para combinar com o esquema de cores do programa CLIDOCS, que utiliza o tema GitHub Dark. As cores foram cuidadosamente mapeadas para proporcionar uma experiência visual consistente entre os dois programas.
+## 🎨 CLIDOCS Theme
 
-### 🎯 Características do Tema
+This theme was created to match the color scheme of the CLIDOCS program, which uses the GitHub Dark theme. The colors were carefully mapped to provide a consistent visual experience between both programs.
 
-- **Esquema de cores**: GitHub Dark
-- **Fundo**: Cinza muito escuro para reduzir fadiga visual
-- **Texto**: Alto contraste para melhor legibilidade
-- **Destaques**: Cores vibrantes para elementos importantes
-- **Indicadores**: Cores intuitivas para diferentes estados (sucesso, erro, aviso)
+### 🎯 Theme Features
 
-## 📁 Arquivos do Projeto
+- **Color scheme**: GitHub Dark
+- **Background**: Very dark gray to reduce eye strain
+- **Text**: High contrast for better readability
+- **Highlights**: Vibrant colors for important elements
+- **Indicators**: Intuitive colors for different states (success, error, warning)
+
+## 📁 Project Files
 
 ```
 spf-config/
-├── README.md                    # Esta documentação
-├── clidocs-theme.toml           # Arquivo de tema personalizado
-└── superfile-config.toml        # Arquivo de configuração principal
+├── README.md                    # This documentation
+├── install.bat                  # Quick installer wrapper
+├── install-superfile.ps1        # PowerShell installer with TUI
+├── clidocs-theme.toml           # Custom theme file
+└── superfile-config.toml        # Main configuration file
 ```
 
-## 🚀 Instalação no Windows
+## 🚀 Windows Installation
 
-### Pré-requisitos
+### Quick Installation (Recommended)
 
-1. **Superfile instalado**: Se você ainda não tem o Superfile instalado, siga as instruções oficiais em [superfile.dev](https://superfile.dev/getting-started/installation/)
+The easiest way to install superfile with this configuration is to use the automated installer:
 
-2. **Verificar instalação**: Execute o comando para confirmar que está instalado:
+1. **Download this repository** as a ZIP file or clone it:
+   ```bash
+   git clone https://github.com/your-username/spf-config.git
+   cd spf-config
+   ```
+
+2. **Run the installer** - double-click `install.bat` or run:
+   ```bash
+   .\install.bat
+   ```
+
+The installer will:
+- ✓ Check if superfile is installed
+- ✓ Install superfile automatically (using winget, scoop, or chocolatey)
+- ✓ Backup your existing configuration
+- ✓ Install the CLIDOCS theme
+- ✓ Apply the custom configuration
+- ✓ Add superfile to your PowerShell profile
+- ✓ Verify the installation
+
+### Manual Installation
+
+If you prefer manual installation or the automated installer doesn't work for your setup:
+
+#### Prerequisites
+
+1. **Superfile installed**: If you don't have Superfile installed yet, follow the official instructions at [superfile.dev](https://superfile.dev/getting-started/installation/)
+
+2. **Verify installation**: Run the command to confirm it's installed:
    ```bash
    spf --version
    ```
 
-### Passo 1: Localizar Diretório de Configuração
+#### Step 1: Locate Configuration Directory
 
-No Windows, os arquivos de configuração do Superfile ficam em:
+On Windows, Superfile configuration files are located at:
 ```
 %LOCALAPPDATA%\superfile\
 ```
 
-Para encontrar o caminho exato no seu sistema, execute:
+To find the exact path on your system, run:
 ```bash
 spf path-list
 ```
 
-Isso mostrará algo como:
+This will show something like:
 ```
-[Configuration file path]     C:\Users\SEU_USUARIO\AppData\Local\superfile\config.toml
-[Hotkeys file path]           C:\Users\SEU_USUARIO\AppData\Local\superfile\hotkeys.toml
-[Log file path]               C:\Users\SEU_USUARIO\AppData\Local\superfile\superfile.log
-[Configuration directory]    C:\Users\SEU_USUARIO\AppData\Local\superfile
-[Theme directory]             C:\Users\SEU_USUARIO\AppData\Local\superfile\theme
+[Configuration file path]     C:\Users\YOUR_USER\AppData\Local\superfile\config.toml
+[Hotkeys file path]           C:\Users\YOUR_USER\AppData\Local\superfile\hotkeys.toml
+[Log file path]               C:\Users\YOUR_USER\AppData\Local\superfile\superfile.log
+[Configuration directory]    C:\Users\YOUR_USER\AppData\Local\superfile
+[Theme directory]             C:\Users\YOUR_USER\AppData\Local\superfile\theme
 ```
 
-### Passo 2: Fazer Backup da Configuração Atual
+#### Step 2: Backup Current Configuration
 
-Antes de instalar, é recomendável fazer backup da sua configuração atual:
+Before installing, it's recommended to backup your current configuration:
 
 ```bash
 copy %LOCALAPPDATA%\superfile\config.toml %LOCALAPPDATA%\superfile\config.toml.backup
 ```
 
-### Passo 3: Instalar o Tema
+#### Step 3: Install the Theme
 
-Copie o arquivo `clidocs-theme.toml` para o diretório de temas:
+Copy the `clidocs-theme.toml` file to the theme directory:
 
 ```bash
 copy clidocs-theme.toml %LOCALAPPDATA%\superfile\theme\clidocs-theme.toml
 ```
 
-### Passo 4: Instalar a Configuração
+#### Step 4: Install the Configuration
 
-Copie o arquivo `superfile-config.toml` para o diretório de configuração:
+Copy the `superfile-config.toml` file to the configuration directory:
 
 ```bash
 copy superfile-config.toml %LOCALAPPDATA%\superfile\config.toml
 ```
 
-### Passo 5: Verificar Instalação
+#### Step 5: Verify Installation
 
-Execute o Superfile para verificar se o tema foi carregado corretamente:
+Run Superfile to verify that the theme was loaded correctly:
 
 ```bash
 spf
 ```
 
-Para testar as cores, pressione `?` para abrir o menu de ajuda. Você deve ver as cores do tema CLIDOCS aplicadas.
+To test the colors, press `?` to open the help menu. You should see the CLIDOCS theme colors applied.
 
-## 🎨 Detalhes das Cores Definidas
+#### Step 6: Add to PowerShell Profile (Optional)
 
-### Cores Base (do CLIDOCS styles.go)
+To make superfile easily accessible in PowerShell, you can add it to your PowerShell profile. The automated installer does this automatically, but for manual installation:
 
-| Nome da Cor | Hex Code | Uso no CLIDOCS | Mapeamento Superfile |
-|-------------|----------|----------------|---------------------|
-| Background Principal | `#0d1117` | Fundo principal | `full_screen_bg`, `file_panel_bg`, `modal_bg` |
-| Foreground Principal | `#c9d1d9` | Texto principal | `full_screen_fg`, `file_panel_fg`, `modal_fg` |
-| Foreground Muted | `#6e7681` | Texto secundário | `sidebar_divider` |
-| Accent Color | `#e6edf3` | Cor de destaque | `file_panel_item_selected_fg`, `sidebar_item_selected_fg` |
-| Accent Blue | `#58a6ff` | Azul para destaques | `file_panel_border_active`, `file_panel_top_path`, `help_menu_hotkey` |
-| Border Color | `#30363d` | Bordas | `file_panel_border`, `footer_border` |
-| Orange | `#e8912d` | Indicadores/setas | `sidebar_border_active`, `help_menu_title` |
-| Green | `#3fb950` | Sucesso/confirmação | `file_panel_top_directory_icon`, `footer_border_active`, `modal_confirm_bg`, `correct` |
-| Error | `#ff7b72` | Erros | `modal_cancel_bg`, `error`, `cancel` |
+```powershell
+# Edit your PowerShell profile
+notepad $PROFILE
 
-### Mapeamento Completo de Cores
-
-#### Full Screen (Tela Cheia)
-```toml
-full_screen_fg = "#c9d1d9"  # Texto principal
-full_screen_bg = "#0d1117"  # Fundo escuro
+# Add the following line (if superfile is not already in your PATH):
+# $env:Path += ";C:\Path\To\Superfile"
 ```
 
-#### File Panel (Painel de Arquivos)
-```toml
-file_panel_fg = "#c9d1d9"              # Texto dos itens
-file_panel_bg = "#0d1117"              # Fundo do painel
-file_panel_border = "#30363d"           # Cor da borda
-file_panel_border_active = "#58a6ff"   # Borda quando ativo
-file_panel_top_directory_icon = "#3fb950"  # Ícone do diretório
-file_panel_top_path = "#58a6ff"        # Caminho do diretório
-file_panel_item_selected_fg = "#e6edf3" # Item selecionado (texto)
-file_panel_item_selected_bg = "#0d1117" # Item selecionado (fundo)
+After saving, restart your terminal or run:
+```powershell
+. $PROFILE
 ```
 
-#### Footer (Rodapé)
+## 🎨 Defined Color Details
+
+### Base Colors (from CLIDOCS styles.go)
+
+|| Color Name | Hex Code | Usage in CLIDOCS | Superfile Mapping |
+||-------------|----------|----------------|---------------------|
+|| Main Background | `#0d1117` | Main background | `full_screen_bg`, `file_panel_bg`, `modal_bg` |
+|| Main Foreground | `#c9d1d9` | Main text | `full_screen_fg`, `file_panel_fg`, `modal_fg` |
+|| Muted Foreground | `#6e7681` | Secondary text | `sidebar_divider` |
+|| Accent Color | `#e6edf3` | Highlight color | `file_panel_item_selected_fg`, `sidebar_item_selected_fg` |
+|| Accent Blue | `#58a6ff` | Blue for highlights | `file_panel_border_active`, `file_panel_top_path`, `help_menu_hotkey` |
+|| Border Color | `#30363d` | Borders | `file_panel_border`, `footer_border` |
+|| Orange | `#e8912d` | Indicators/arrows | `sidebar_border_active`, `help_menu_title` |
+|| Green | `#3fb950` | Success/confirmation | `file_panel_top_directory_icon`, `footer_border_active`, `modal_confirm_bg`, `correct` |
+|| Error | `#ff7b72` | Errors | `modal_cancel_bg`, `error`, `cancel` |
+
+### Complete Color Mapping
+
+#### Full Screen
 ```toml
-footer_fg = "#c9d1d9"           # Texto do rodapé
-footer_bg = "#0d1117"           # Fundo do rodapé
-footer_border = "#30363d"       # Borda do rodapé
-footer_border_active = "#3fb950"  # Borda quando ativo
+full_screen_fg = "#c9d1d9"  # Main text
+full_screen_bg = "#0d1117"  # Dark background
 ```
 
-#### Sidebar (Barra Lateral)
+#### File Panel
 ```toml
-sidebar_fg = "#c9d1d9"              # Texto da sidebar
-sidebar_bg = "#0d1117"              # Fundo da sidebar
-sidebar_title = "#58a6ff"           # Título da sidebar
-sidebar_border = "#0d1117"          # Borda da sidebar
-sidebar_border_active = "#e8912d"   # Borda quando ativo
-sidebar_item_selected_fg = "#e6edf3"  # Item selecionado (texto)
-sidebar_item_selected_bg = "#0d1117"  # Item selecionado (fundo)
-sidebar_divider = "#6e7681"         # Divisor
+file_panel_fg = "#c9d1d9"              # Item text
+file_panel_bg = "#0d1117"              # Panel background
+file_panel_border = "#30363d"           # Border color
+file_panel_border_active = "#58a6ff"   # Border when active
+file_panel_top_directory_icon = "#3fb950"  # Directory icon
+file_panel_top_path = "#58a6ff"        # Directory path
+file_panel_item_selected_fg = "#e6edf3" # Selected item (text)
+file_panel_item_selected_bg = "#0d1117" # Selected item (background)
 ```
 
-#### Modals (Janelas Modais)
+#### Footer
 ```toml
-modal_fg = "#c9d1d9"              # Texto do modal
-modal_bg = "#0d1117"              # Fundo do modal
-modal_border_active = "#58a6ff"   # Borda quando ativo
-modal_cancel_fg = "#0d1117"       # Texto do botão cancelar
-modal_cancel_bg = "#ff7b72"       # Fundo do botão cancelar
-modal_confirm_fg = "#0d1117"     # Texto do botão confirmar
-modal_confirm_bg = "#3fb950"      # Fundo do botão confirmar
+footer_fg = "#c9d1d9"           # Footer text
+footer_bg = "#0d1117"           # Footer background
+footer_border = "#30363d"       # Footer border
+footer_border_active = "#3fb950"  # Border when active
 ```
 
-#### Help Menu (Menu de Ajuda)
+#### Sidebar
 ```toml
-help_menu_hotkey = "#58a6ff"  # Atalhos
-help_menu_title = "#e8912d"    # Título
+sidebar_fg = "#c9d1d9"              # Sidebar text
+sidebar_bg = "#0d1117"              # Sidebar background
+sidebar_title = "#58a6ff"           # Sidebar title
+sidebar_border = "#0d1117"          # Sidebar border
+sidebar_border_active = "#e8912d"   # Border when active
+sidebar_item_selected_fg = "#e6edf3"  # Selected item (text)
+sidebar_item_selected_bg = "#0d1117"  # Selected item (background)
+sidebar_divider = "#6e7681"         # Divider
 ```
 
-#### Special (Especiais)
+#### Modals
+```toml
+modal_fg = "#c9d1d9"              # Modal text
+modal_bg = "#0d1117"              # Modal background
+modal_border_active = "#58a6ff"   # Border when active
+modal_cancel_fg = "#0d1117"       # Cancel button text
+modal_cancel_bg = "#ff7b72"       # Cancel button background
+modal_confirm_fg = "#0d1117"     # Confirm button text
+modal_confirm_bg = "#3fb950"      # Confirm button background
+```
+
+#### Help Menu
+```toml
+help_menu_hotkey = "#58a6ff"  # Hotkeys
+help_menu_title = "#e8912d"    # Title
+```
+
+#### Special
 ```toml
 cursor = "#e6edf3"     # Cursor
-correct = "#3fb950"     # Correto/sucesso
-error = "#ff7b72"       # Erro
-hint = "#58a6ff"        # Dica
-cancel = "#ff7b72"      # Cancelar
+correct = "#3fb950"     # Correct/success
+error = "#ff7b72"       # Error
+hint = "#58a6ff"        # Hint
+cancel = "#ff7b72"      # Cancel
 ```
 
-#### Gradient (Gradiente)
+#### Gradient
 ```toml
-gradient_color = ["#58a6ff", "#e6edf3"]  # Gradiente azul para branco
+gradient_color = ["#58a6ff", "#e6edf3"]  # Blue to white gradient
 ```
 
-### Paleta de Cores Visual
+### Visual Color Palette
 
 ```
 Background:     #0d1117  █████████████████████████████████████████
@@ -194,114 +246,172 @@ Green:          #3fb950  ██████████████████�
 Error:          #ff7b72  █████████████████████████████████████████
 ```
 
-## ⚙️ Configuração Adicional
+## ⚙️ Additional Configuration
 
-O arquivo `superfile-config.toml` inclui configurações adicionais além do tema:
+The `superfile-config.toml` file includes additional settings beyond the theme:
 
-### Editor de Arquivos
+### File Editor
 ```toml
-editor = ""  # Usa $EDITOR ou padrão do sistema
+editor = ""  # Uses $EDITOR or system default
 ```
 
-### Editor de Diretórios
+### Directory Editor
 ```toml
-dir_editor = ""  # Usa padrão: explorer (Windows)
+dir_editor = ""  # Uses default: explorer (Windows)
 ```
 
-### Funcionalidades
+### Features
 ```toml
-auto_check_update = true           # Verificar atualizações ao sair
-cd_on_quit = false                 # Mudar diretório ao sair
-default_open_file_preview = true   # Abrir preview por padrão
-show_panel_footer_info = true      # Mostrar info no rodapé
-file_size_use_si = false          # Usar unidades binárias (KiB, MiB)
-transparent_background = false    # Fundo transparente (false para consistência)
+auto_check_update = true           # Check for updates on exit
+cd_on_quit = false                 # Change directory on quit
+default_open_file_preview = true   # Open preview by default
+show_panel_footer_info = true      # Show info in footer
+file_size_use_si = false          # Use binary units (KiB, MiB)
+transparent_background = false    # Transparent background (false for consistency)
 ```
 
-## 🔧 Personalização
+## 🔧 Customization
 
-### Modificar Cores
+### Modify Colors
 
-Para personalizar as cores, edite o arquivo `clidocs-theme.toml`:
+To customize the colors, edit the `clidocs-theme.toml` file:
 
-1. Abra o arquivo em um editor de texto
-2. Modifique os valores hex das cores desejadas
-3. Salve o arquivo
-4. Reinicie o Superfile
+1. Open the file in a text editor
+2. Modify the hex values of the desired colors
+3. Save the file
+4. Restart Superfile
 
-### Adicionar Novo Tema
+### Add New Theme
 
-Se você quiser criar um novo tema baseado neste:
+If you want to create a new theme based on this one:
 
-1. Copie `clidocs-theme.toml` com um novo nome
-2. Modifique as cores conforme desejado
-3. Copie para `%LOCALAPPDATA%\superfile\theme\`
-4. Atualize `superfile-config.toml` para usar o novo nome do tema
+1. Copy `clidocs-theme.toml` with a new name
+2. Modify the colors as desired
+3. Copy to `%LOCALAPPDATA%\superfile\theme\`
+4. Update `superfile-config.toml` to use the new theme name
 
-### Reverter para Tema Original
+### Revert to Original Theme
 
-Para voltar ao tema original:
+To go back to the original theme:
 
-1. Restaure o backup da configuração:
+1. Restore the configuration backup:
    ```bash
    copy %LOCALAPPDATA%\superfile\config.toml.backup %LOCALAPPDATA%\superfile\config.toml
    ```
 
-2. Ou edite `config.toml` e mude `theme = "clidocs-theme"` para o tema desejado
+2. Or edit `config.toml` and change `theme = "clidocs-theme"` to the desired theme
 
-## 🐛 Solução de Problemas
+## 🛠️ Installer Features
 
-### Tema não carrega
+The PowerShell installer (`install-superfile.ps1`) includes:
 
-1. Verifique se o arquivo `clidocs-theme.toml` está no diretório correto:
+- **Beautiful TUI**: Interactive terminal user interface with colors and menus
+- **Package Manager Detection**: Automatically detects winget, scoop, or chocolatey
+- **Flexible Installation**: Choose your preferred package manager
+- **Backup Protection**: Automatically backs up existing configuration
+- **Error Handling**: Comprehensive error checking and user-friendly messages
+- **Verification**: Tests the installation after completion
+- **PowerShell Integration**: Automatically adds superfile to your PowerShell profile
+
+### Installer Requirements
+
+- Windows PowerShell 5.1 or later
+- One of the following package managers (optional, for automatic superfile installation):
+  - winget (Windows Package Manager)
+  - scoop
+  - chocolatey
+- Administrator privileges (may be required for some package managers)
+
+### Running the Installer
+
+**Option 1: Double-click**
+- Simply double-click `install.bat` and follow the prompts
+
+**Option 2: Command Line**
+```powershell
+.\install.bat
+```
+
+**Option 3: Direct PowerShell**
+```powershell
+powershell -ExecutionPolicy Bypass -File .\install-superfile.ps1
+```
+
+## 🐛 Troubleshooting
+
+### Theme doesn't load
+
+1. Check if the `clidocs-theme.toml` file is in the correct directory:
    ```
    %LOCALAPPDATA%\superfile\theme\clidocs-theme.toml
    ```
 
-2. Verifique se o nome do tema em `config.toml` está correto:
+2. Check if the theme name in `config.toml` is correct:
    ```toml
    theme = "clidocs-theme"
    ```
 
-3. Reinicie o Superfile após fazer alterações
+3. Restart Superfile after making changes
 
-### Cores não aparecem corretamente
+### Colors don't appear correctly
 
-1. Verifique se seu terminal suporta cores True Color
-2. Tente desabilitar transparência definindo `transparent_background = false`
-3. Verifique se não há conflitos com outros temas ou configurações
+1. Check if your terminal supports True Color
+2. Try disabling transparency by setting `transparent_background = false`
+3. Check for conflicts with other themes or configurations
 
-### Localizar arquivos de configuração
+### Locate configuration files
 
-Use o comando `spf path-list` para encontrar todos os caminhos de configuração no seu sistema.
+Use the command `spf path-list` to find all configuration paths on your system.
 
-## 📚 Recursos Adicionais
+### Installer Issues
+
+**PowerShell execution policy error**
+```powershell
+# Run this command to allow script execution for the current session
+Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope Process
+```
+
+**Package manager not found**
+- The installer will guide you through manual installation if no package manager is detected
+- You can install winget from the Microsoft Store
+- Install scoop from https://scoop.sh
+- Install chocolatey from https://chocolatey.org
+
+**Permission denied**
+- Run PowerShell as Administrator
+- Some package managers require elevated privileges
+
+**Script won't run**
+- Make sure you're in the correct directory containing the installer files
+- Check that `install-superfile.ps1` and `install.bat` are in the same directory as the config files
+
+## 📚 Additional Resources
 
 - **Superfile Documentation**: [https://superfile.dev](https://superfile.dev)
 - **Superfile GitHub**: [https://github.com/yorukot/superfile](https://github.com/yorukot/superfile)
 - **Theme List**: [https://superfile.dev/list/theme-list](https://superfile.dev/list/theme-list)
 - **Custom Theme Guide**: [https://superfile.dev/configure/custom-theme](https://superfile.dev/configure/custom-theme)
 
-## 🤝 Contribuindo
+## 🤝 Contributing
 
-Se você encontrar problemas ou tiver sugestões de melhorias para este tema:
+If you find issues or have suggestions for improvements to this theme:
 
-1. Faça um fork deste repositório
-2. Crie uma branch para sua feature (`git checkout -b feature/nova-feature`)
-3. Commit suas mudanças (`git commit -m 'Adiciona nova feature'`)
-4. Push para a branch (`git push origin feature/nova-feature`)
-5. Abra um Pull Request
+1. Fork this repository
+2. Create a branch for your feature (`git checkout -b feature/new-feature`)
+3. Commit your changes (`git commit -m 'Add new feature'`)
+4. Push to the branch (`git push origin feature/new-feature`)
+5. Open a Pull Request
 
-## 📄 Licença
+## 📄 License
 
-Este projeto é fornecido como está, sem garantias. Os arquivos de configuração podem ser usados e modificados livremente para configurar o Superfile.
+This project is provided as is, without warranties. The configuration files can be used and modified freely to configure Superfile.
 
-## 🙏 Agradecimentos
+## 🙏 Acknowledgments
 
-- **Superfile**: Por criar um excelente gerenciador de arquivos terminal
-- **CLIDOCS**: Por inspirar o esquema de cores deste tema
-- **GitHub**: Pelo tema Dark que serviu de base para este projeto
+- **Superfile**: For creating an excellent terminal file manager
+- **CLIDOCS**: For inspiring the color scheme of this theme
+- **GitHub**: For the Dark theme that served as the basis for this project
 
 ---
 
-**Nota**: Este tema foi criado para uso pessoal e pode não ser oficialmente suportado pelo projeto Superfile. Para temas oficiais, consulte a lista de temas no site do Superfile.
+**Note**: This theme was created for personal use and may not be officially supported by the Superfile project. For official themes, consult the theme list on the Superfile website.
