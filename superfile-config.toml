@@ -1,0 +1,65 @@
+##############################################
+#                                            #
+#           Superfile Configuration          #
+#                                            #
+##############################################
+
+# This contains the root config file for superfile! More details can be found at
+# https://superfile.dev/configure/superfile-config/.
+
+###############################################################################
+#                                   General                                  #
+###############################################################################
+
+#-- File Editor
+# Default: $EDITOR
+editor = ""
+
+#-- Directory Editor
+# Default: vi (Linux), open (macOS), explorer (Windows)
+dir_editor = ""
+
+###############################################################################
+#                                   Style                                    #
+###############################################################################
+
+#-- Theme
+# Put your theme's name here!
+theme = "clidocs-theme"
+
+#-- Transparent Background Support
+# Set to true to enable background transparency.
+# Requires: terminal support for colour transparency
+transparent_background = false
+
+###############################################################################
+#                                Functionality                               #
+###############################################################################
+
+#-- Auto Check Update
+# Check for updates when quitting superfile (once per day)
+auto_check_update = true
+
+#-- CD on Quit
+# Change terminal directory to last file panel path when quitting
+cd_on_quit = false
+
+#-- Default Open File Preview
+# Open file preview by default
+default_open_file_preview = true
+
+#-- Show Panel Footer Info
+# Show additional info in panel footer
+show_panel_footer_info = true
+
+#-- File Size Use SI
+# Use SI units (KB, MB) instead of binary units (KiB, MiB)
+file_size_use_si = false
+
+#-- Default Directory
+# Default directory to open when starting superfile
+default_directory = ""
+
+#-- Ignore Missing Fields
+# Ignore missing fields in configuration files
+ignore_missing_fields = false

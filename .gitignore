@@ -1,0 +1,27 @@
+# Arquivos temporários do Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Arquivos de log
+*.log
+
+# Arquivos de backup
+*.backup
+*.bak
+
+# Arquivos do sistema
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+
+# Arquivos de editor
+*~
+*.swp
+*.swo
+*.swn
+
+# Arquivos de configuração locais
+config.local.toml
